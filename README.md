@@ -6,11 +6,19 @@ SafeInstall asks Google's [OSV database](https://osv.dev) about the package and 
 
 ## Install
 
+Step 1: install it (one time):
+
 ```
 pip install installguard
 ```
 
-The package is named `installguard` on PyPI. The command it creates is `safeinstall`.
+Step 2: use it with the command `safeinstall`:
+
+```
+safeinstall install flask==0.12
+```
+
+**Note:** you install it with the name `installguard`, but you run it with the name `safeinstall`.
 
 Requires Python 3.8 or newer. For JavaScript packages, Node.js (npm) must also be installed.
 
