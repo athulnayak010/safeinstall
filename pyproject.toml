@@ -1,0 +1,22 @@
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "installguard"
+version = "0.1.2"
+description = "Check packages against the OSV vulnerability database before installing them"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Athul Nayak" }]
+dependencies = ["requests", "packaging"]
+
+[project.urls]
+Homepage = "https://github.com/athulnayak010/safeinstall"
+
+[project.scripts]
+safeinstall = "safeinstall:main"
+
+[tool.setuptools]
+py-modules = ["safeinstall"]
