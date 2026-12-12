@@ -15,7 +15,7 @@ pip install installguard
 Step 2: use it with the command `safeinstall`:
 
 ```
-safeinstall install flask==0.12
+safeinstall install <package>
 ```
 
 **Note:** you install it with the name `installguard`, but you run it with the name `safeinstall`.
@@ -33,7 +33,13 @@ Requires Python 3.8 or newer. For JavaScript packages, Node.js (npm) must also b
 
 If you give no version for a Python or JavaScript package, SafeInstall checks the latest one. If a name exists in both Python and JavaScript, it shows a numbered list and asks you to choose. Using `==` (Python) or `@` (JavaScript) in the command skips the list.
 
-After the check, you choose: `s` installs the safe version, `y` installs your version anyway, `n` cancels and installs nothing.
+After the check, you choose: `s` installs the safe version, `y` installs your version anyway, `n` cancels and installs nothing. If no problems are found, it asks `Continue with installation? (y/n)`.
+
+## Where it installs
+
+- **Python:** into the Python that runs SafeInstall. If your project uses a virtual environment, activate it first and install SafeInstall inside it.
+- **JavaScript:** into the folder you are in. Run it where your `package.json` is.
+- **Java:** it adds a `<dependency>` block to the `pom.xml` in your current folder and saves a backup as `pom.xml.bak`. It does not download the library, so run your Maven build afterwards. If there is no `pom.xml`, it prints the block for you to paste.
 
 ## Try it
 
